@@ -20,10 +20,10 @@ def pose(t):
     if 0.05 <= t < 0.12:  p = (t - 0.05) / 0.07; sy = 1 - 0.10 * math.sin(math.pi * p); sx = 1 + 0.05 * math.sin(math.pi * p)
     if 0.12 <= t < 0.45:  p = (t - 0.12) / 0.33; dy = -150 * 4 * p * (1 - p); sy = 1 + 0.06 * math.sin(math.pi * p); sx = 1 - 0.03 * math.sin(math.pi * p)
     if 0.45 <= t < 0.54:  p = (t - 0.45) / 0.09; sy = 1 - 0.10 * math.sin(math.pi * p); sx = 1 + 0.05 * math.sin(math.pi * p)
-    # ポン: swell as the 「とんペディア！」 shout starts (0.57s), stay big while it lasts, then spring back
+    # ポン: swell as the 「とんペディア！」 shout starts (0.57s), hold briefly, then spring back
     if 0.54 <= t < 0.64:  p = (t - 0.54) / 0.10; s = 1 + 0.16 * math.sin(p * math.pi / 2); sx = sy = s
-    if 0.64 <= t < 1.10:  s = 1.16 + 0.015 * math.sin((t - 0.64) * 2 * math.pi * 3); sx = sy = s
-    if 1.10 <= t < 1.45:  p = (t - 1.10) / 0.35; s = 1.16 - 0.16 * back(p); sx = sy = s
+    if 0.64 <= t < 0.78:  sx = sy = 1.16
+    if 0.78 <= t < 1.08:  p = (t - 0.78) / 0.30; s = 1.16 - 0.16 * back(p); sx = sy = s
     return sx, sy, dy
 for i in range(n):
     sx, sy, dy = pose(i / FPS)
